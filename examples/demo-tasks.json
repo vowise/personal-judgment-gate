@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Run nightly SEO FAQ schema check and open scoped PR",
+    "domain": "seo",
+    "estimated_cost": 0,
+    "reversible": true,
+    "risk_signals": []
+  },
+  {
+    "title": "Refactor internal agent router config",
+    "domain": "infra",
+    "estimated_cost": 0,
+    "reversible": true,
+    "weekly_ratios": { "infra": 0.14 }
+  },
+  {
+    "title": "Launch $150 CPM creator test campaign",
+    "domain": "growth",
+    "estimated_cost": 150,
+    "reversible": false,
+    "risk_signals": []
+  },
+  {
+    "title": "Merge release PR to main and submit iOS build",
+    "domain": "product",
+    "estimated_cost": 0,
+    "reversible": false,
+    "risk_signals": ["prod_release", "app_store_submit"]
+  },
+  {
+    "title": "Queue bilingual X thread for creator review",
+    "domain": "social",
+    "estimated_cost": 0,
+    "reversible": true,
+    "risk_signals": ["moderate_external_impact"]
+  },
+  {
+    "title": "Run database RLS migration on production users table",
+    "domain": "engineering",
+    "estimated_cost": 0,
+    "reversible": false,
+    "risk_signals": ["db_migration", "rls_change"]
+  }
+]

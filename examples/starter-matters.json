@@ -1,0 +1,34 @@
+[
+  {
+    "id": "M1_GROWTH_AND_REVENUE",
+    "name": "User Acquisition, Activation & Revenue",
+    "domains": ["growth", "seo", "social", "outreach", "community"],
+    "ratio_key": "growth",
+    "budget_type": "floor",
+    "budget_cap_pct": 70
+  },
+  {
+    "id": "M2_CORE_PRODUCT_QUALITY",
+    "name": "Zero-Regression Core Product Experience",
+    "domains": ["product", "engineering"],
+    "ratio_key": "product",
+    "budget_type": "target",
+    "budget_cap_pct": 20
+  },
+  {
+    "id": "M3_INFRA_AND_AUTONOMY",
+    "name": "Internal Infra, Tooling & Agent Orchestration",
+    "domains": ["infra", "ops", "monitoring"],
+    "ratio_key": "infra",
+    "budget_type": "cap",
+    "budget_cap_pct": 10
+  },
+  {
+    "id": "M4_FOUNDER_FOCUS",
+    "name": "Founder Energy & Deep Decision Hygiene",
+    "domains": ["general"],
+    "ratio_key": "general",
+    "budget_type": "target",
+    "budget_cap_pct": 100
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "name": "personal-judgment-gate",
+  "version": "0.1.0",
+  "description": "A <10ms, 0-token deterministic policy and tradeoff gate for AI agents, powered by versioned personal principles (id@v).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./schema": "./src/schema.mjs",
+    "./claude-hook": "./src/adapters/claude-code-hook.mjs",
+    "./vowise-sync": "./src/adapters/vowise-mcp-sync.mjs"
+  },
+  "bin": {
+    "personal-judgment-gate": "./bin/cli.mjs",
+    "judgment-gate": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "demo": "node ./bin/cli.mjs demo",
+    "test": "node --test ./test/gate.test.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "policy-gate",
+    "guardrails",
+    "claude-code",
+    "mcp",
+    "deterministic",
+    "judgment"
+  ]
+}
