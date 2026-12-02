@@ -29,6 +29,8 @@ function parseArgs(argv) {
 
 function loadDefaultSnapshot(customPath) {
   if (customPath && fs.existsSync(customPath)) return loadSnapshot(customPath);
+  const dotDirPath = path.resolve(process.cwd(), '.judgment-gate', 'principles.snapshot.json');
+  if (fs.existsSync(dotDirPath)) return loadSnapshot(dotDirPath);
   const localPath = path.resolve(process.cwd(), 'principles.snapshot.json');
   if (fs.existsSync(localPath)) return loadSnapshot(localPath);
   const principles = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, 'examples/starter-principles.json'), 'utf8'));

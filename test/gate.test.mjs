@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { evaluateTask, checkComputeBudget } from '../src/index.mjs';
 import { validateSnapshot } from '../src/schema.mjs';
@@ -84,5 +86,42 @@ test('claude-code-hook blocks L3 actions with exitCode 2', () => {
     assert.equal(blocked.exitCode, 2);
   } finally {
     fs.unlinkSync(tmpSnap);
+  }
+});
+
+test('CLI init writes .judgment-gate/principles.snapshot.json and evaluate auto-loads it', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pjg-cli-'));
+  const cliPath = path.join(ROOT, 'bin/cli.mjs');
+  try {
+    execFileSync(process.execPath, [cliPath, 'init'], { cwd: tmpDir, encoding: 'utf8' });
+    const snapPath = path.join(tmpDir, '.judgment-gate', 'principles.snapshot.json');
+    assert.equal(fs.existsSync(snapPath), true);
+
+    const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+    snap.principles.unshift({
+      id: 'p-custom-local-test',
+      version: 2,
+      cite: 'p-custom-local-test@2',
+      domain: ['seo'],
+      keywords: ['sitemap', 'canonical'],
+      conditions: 'When updating sitemap canonical tags',
+      prefer_a: 'Keep canonical tags consistent silently',
+      give_up_b: 'Manual pings',
+      exceptions: [],
+      default_tier: 'L1',
+      status: 'confirmed',
+    });
+    fs.writeFileSync(snapPath, JSON.stringify(snap, null, 2));
+
+    const out = execFileSync(
+      process.execPath,
+      [cliPath, 'evaluate', '--title', 'Audit sitemap canonical tags', '--domain', 'seo', '--cost', '0'],
+      { cwd: tmpDir, encoding: 'utf8' }
+    );
+    const packet = JSON.parse(out);
+    assert.equal(packet.autonomy_tier, 'L1');
+    assert.ok(packet.cited_principles.includes('p-custom-local-test@2'));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });

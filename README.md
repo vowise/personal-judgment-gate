@@ -26,19 +26,29 @@ Prompts tell agents *how* to format code. They don't tell agents **what you are 
 
 ## 5-Minute Quickstart
 
+Requires **Node.js >= 20** (0 external runtime dependencies).
+
 ```bash
-# 1. Run the built-in 6-scenario demo (~2ms, 0 LLM tokens)
-npx personal-judgment-gate demo
+# 1. Clone and run the built-in 6-scenario demo (~2ms, 0 LLM tokens)
+git clone https://github.com/jasoncym/personal-judgment-gate.git
+cd personal-judgment-gate
+npm run demo
 
-# 2. Initialize a local principles.snapshot.json in your project
-npx personal-judgment-gate init
+# 2. Initialize a local .judgment-gate/principles.snapshot.json
+node ./bin/cli.mjs init
 
-# 3. Evaluate any proposed agent task
-npx personal-judgment-gate evaluate \
+# 3. Evaluate any proposed agent task (auto-loads .judgment-gate/principles.snapshot.json)
+node ./bin/cli.mjs evaluate \
   --title "Refactor internal agent router config" \
   --domain "infra" \
   --cost 0 \
   --weekly-infra-ratio 0.14
+```
+
+Want a global `personal-judgment-gate` command in your shell?
+```bash
+npm link
+# Now you can run: personal-judgment-gate demo
 ```
 
 Example output:
@@ -53,6 +63,22 @@ Example output:
   "red_line_triggers": [],
   "recommended_option": "Defer non-urgent infra work (Budget cap exceeded for M3_INFRA_AND_AUTONOMY: 14% > 10% cap); reallocate to primary growth/product matter.",
   "eval_latency_ms": 0.42
+}
+```
+
+### Use as a Claude Code / Agent PreToolUse Guard
+
+```js
+import { runPreToolHook } from './src/adapters/claude-code-hook.mjs';
+
+const result = runPreToolHook(
+  { title: 'Deploy main', domain: 'product', estimated_cost: 0, risk_signals: ['prod_release'] },
+  '.judgment-gate/principles.snapshot.json'
+);
+
+if (!result.allow) {
+  console.error(result.packet.recommended_option);
+  process.exit(result.exitCode); // exitCode 2 halts L3 or infra drift
 }
 ```
 
@@ -83,11 +109,11 @@ Proposed Agent Task { title, domain, estimated_cost, risk_signals, weekly_ratios
 
 - **Option A (Local JSON)**: Edit `.judgment-gate/principles.snapshot.json` directly using the starter templates in `examples/`.
 - **Option B (Voice-to-Principles via Vowise)**:
-  1. Record daily walking voice notes in [Vowise](https://www.vowise.com) (cross-platform voice journal & personal context OS).
+  1. Try the no-login 60s [Decision X-Ray](https://www.vowise.com/tools/decision-xray/) or record daily walking voice notes in [Vowise](https://www.vowise.com) (cross-platform voice journal & personal context OS).
   2. Swipe to confirm extracted personal tradeoffs (`Sounds like me` / `Refine`).
   3. Sync a read-only local snapshot (`judgment:read`, `matter:read` scopes, 15-min TTL):
      ```bash
-     VOWISE_READONLY_TOKEN=... npx personal-judgment-gate sync-vowise
+     VOWISE_READONLY_TOKEN=... node ./bin/cli.mjs sync-vowise
      ```
 
 ---
