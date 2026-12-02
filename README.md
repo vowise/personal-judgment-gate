@@ -30,7 +30,7 @@ Requires **Node.js >= 20** (0 external runtime dependencies).
 
 ```bash
 # 1. Clone and run the built-in 6-scenario demo (~2ms, 0 LLM tokens)
-git clone https://github.com/jasoncym/personal-judgment-gate.git
+git clone https://github.com/vowise/personal-judgment-gate.git
 cd personal-judgment-gate
 npm run demo
 
